@@ -323,95 +323,6 @@
   transform: scale(1.1);
 }
   
-  /* Developer Preview Button */
-  .dev-preview-btn {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    width: 45px;
-    height: 45px;
-    border-radius: 50%;
-    background: rgba(244, 166, 195, 0.15);
-    border: 1px solid rgba(244, 166, 195, 0.3);
-    color: var(--pink-main);
-    font-size: 1.2rem;
-    cursor: pointer;
-    z-index: 1000;
-    opacity: 0;
-    transition: all 0.3s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    backdrop-filter: blur(10px);
-  }
-  .dev-preview-btn:hover {
-    opacity: 1;
-    background: rgba(244, 166, 195, 0.3);
-    transform: scale(1.1);
-  }
-  .dev-preview-btn::after { content: '⚙'; }
-  
-  .preview-modal {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.8);
-    backdrop-filter: blur(10px);
-    z-index: 2000;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-  }
-  .preview-modal.show { display: flex; }
-  
-  .preview-modal-content {
-    background: linear-gradient(135deg, var(--blueberry-mid), var(--blueberry-light));
-    border: 1px solid rgba(244, 166, 195, 0.4);
-    border-radius: 20px;
-    padding: 40px;
-    max-width: 500px;
-    width: 100%;
-    text-align: center;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
-  }
-  .preview-modal-content h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.8rem;
-    margin-bottom: 15px;
-    color: var(--pink-soft);
-  }
-  .preview-modal-content p {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.1rem;
-    color: var(--text-dim);
-    margin-bottom: 30px;
-    line-height: 1.6;
-  }
-  .preview-buttons {
-    display: flex;
-    gap: 15px;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-  .preview-btn {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.8rem;
-    letter-spacing: 2px;
-    padding: 12px 25px;
-    border-radius: 50px;
-    cursor: pointer;
-    transition: all 0.3s;
-    border: 1px solid var(--pink-main);
-    background: transparent;
-    color: var(--pink-main);
-  }
-  .preview-btn:hover { background: var(--pink-main); color: var(--blueberry-dark); }
-  .preview-btn.primary { background: var(--pink-main); color: var(--blueberry-dark); }
-  .preview-btn.primary:hover {
-    background: var(--pink-soft);
-    box-shadow: 0 0 20px rgba(244, 166, 195, 0.5);
-  }
-  
   /* ========== GIFT BOX - BASE ========== */
 .gift-label {
   font-family: 'Inter', sans-serif;
@@ -1642,37 +1553,6 @@
   <!-- <source src="https://example.com/lagu.mp3" type="audio/mpeg"> -->
 </audio>
 
-<!-- Developer Preview Button -->
-<button class="dev-preview-btn" id="devPreviewBtn" title="Developer Preview"></button>
-
-<!-- Preview Modal -->
-<div class="preview-modal" id="previewModal">
-  <div class="preview-modal-content">
-    <h3>🔧 Developer Preview</h3>
-    <p>Website masih dalam pembuatan. Mau lihat halaman yang mana?</p>
-    <div class="preview-buttons">
-      <button class="preview-btn primary" onclick="goToPage(1)">Countdown</button>
-      <button class="preview-btn primary" onclick="goToPage(2)">Gift Box</button>
-      <button class="preview-btn primary" onclick="goToPage(3)">Intro</button>
-      <button class="preview-btn primary" onclick="goToPage(4)">Letter</button>
-      <button class="preview-btn primary" onclick="goToPage(5)">Memories</button>
-      <button class="preview-btn primary" onclick="goToPage(6)">Notes Jar</button>
-      <button class="preview-btn primary" onclick="goToPage(7)">Wishes</button>
-      <button class="preview-btn primary" onclick="goToPage(8)">Final</button>
-    </div>
-    
-    <!-- 🔓 TOMBOL FORCE UNLOCK BARU -->
-    <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid rgba(244, 166, 195, 0.3);">
-      <p style="font-size: 0.9rem; margin-bottom: 12px; color: var(--pink-main);">🔓 Test Mode</p>
-      <button class="preview-btn" onclick="forceUnlock()" style="background: var(--pink-main2); color: white; border-color: var(--pink-main2);">
-        🔓 Force Unlock Countdown
-      </button>
-    </div>
-    
-    <button class="preview-btn" style="margin-top: 20px;" onclick="closePreviewModal()">Tutup</button>
-  </div>
-</div>
-
 <!-- PAGE 1: COUNTDOWN -->
 <section class="page active" id="page1">
   <div class="countdown-label">Menghitung Hari</div>
@@ -1932,15 +1812,7 @@
     if (pageNum === 6) initNotes();
     if (pageNum === 8) startFinalAnimation();
   }
-  
-  // Developer Preview
-  const devPreviewBtn = document.getElementById('devPreviewBtn');
-  const previewModal = document.getElementById('previewModal');
-  
-  devPreviewBtn.addEventListener('click', () => previewModal.classList.add('show'));
-  function closePreviewModal() { previewModal.classList.remove('show'); }
-  previewModal.addEventListener('click', (e) => { if (e.target === previewModal) closePreviewModal(); });
-  
+ 
   // Gift Box
   const giftContainer = document.getElementById('giftContainer');
   const giftBox = document.getElementById('giftBox');
@@ -1966,7 +1838,7 @@ giftBox.addEventListener('click', function(e) {
   openGift();
 });
   
-  const targetDate = new Date().getTime() + 10000;
+  const targetDate = new Date('2026-12-29T00:00:00').getTime();
   const waitBtn = document.getElementById('waitBtn');
   const countdownMsg = document.getElementById('countdownMsg');
   const countdownFooter = document.getElementById('countdownFooter');
